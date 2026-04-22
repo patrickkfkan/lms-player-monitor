@@ -1,0 +1,65 @@
+{
+  "name": "lms-player-monitor",
+  "version": "1.0.0",
+  "description": "Monitor players connected to Lyrion Music Server",
+  "scripts": {
+    "build": "rimraf dist && npx tsc -p tsconfig.json",
+    "lint": "npx eslint ./src",
+    "lint:fix": "npx eslint ./src --fix",
+    "format": "prettier --write \"{src,example}/**/*.{js,ts,jsx,tsx}\"",
+    "format:check": "prettier --check \"{src,example}/**/*.{js,ts,jsx,tsx}\"",
+    "doc": "npx typedoc",
+    "example": "TSX_TSCONFIG_PATH=tsconfig.json npx tsx ./example"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "author": "Patrick Kan <patrickkfkan@gmail.com> (https://github.com/patrickkfkan)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/patrickkfkan/lms-player-monitor.git"
+  },
+  "license": "MIT",
+  "directories": {
+    "dist": "./dist"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/fs-extra": "^8.1.2",
+    "@types/lodash": "^4.17.24",
+    "@types/node": "^20.5.1",
+    "@types/string-format": "^2.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.6.0",
+    "@typescript-eslint/parser": "^8.6.0",
+    "eslint": "^10.1.0",
+    "eslint-plugin-unused-imports": "^4.1.4",
+    "prettier": "^3.8.3",
+    "rimraf": "^6.1.3",
+    "tsx": "^4.21.0",
+    "typedoc": "^0.28.19",
+    "typedoc-plugin-markdown": "^4.11.0",
+    "typedoc-plugin-rename-defaults": "^0.7.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.18.0"
+  },
+  "keywords": [
+    "lyrion music server"
+  ],
+  "dependencies": {
+    "cometd": "^7.0.19",
+    "cometd-nodejs-client": "^1.5.0",
+    "fastq": "^1.20.1",
+    "lodash": "^4.18.1",
+    "ws": "^8.20.0",
+    "zod": "^4.3.6"
+  },
+  "overrides": {
+    "cometd-nodejs-client": {
+      "http-proxy-agent": "^7.0.2",
+      "https-proxy-agent": "^7.0.6"
+    }
+  }
+}
